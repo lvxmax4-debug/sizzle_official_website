@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Sizzle • Cute Discord Bot</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Fredoka',sans-serif;
+background:#f8fcff;
+color:#183b56;
+overflow-x:hidden;
+}
+
+/* HERO */
+
+.hero{
+min-height:100vh;
+position:relative;
+overflow:hidden;
+display:flex;
+flex-direction:column;
+}
+
+.hero::before{
+content:"";
+position:absolute;
+inset:0;
+background:
+linear-gradient(rgba(132,205,255,.78),rgba(205,239,255,.82)),
+url("https://cdn.discordapp.com/attachments/1508704521436663818/1508735519956144238/download_4.jpg?ex=6a169ef2&is=6a154d72&hm=29e69c17652b69304d58a6ef3f92654270962355ee657e2c5364543d449daaa7&");
+background-size:cover;
+background-position:center;
+z-index:0;
+}
+
+.hero::after{
+content:"";
+position:absolute;
+inset:0;
+background:
+radial-gradient(circle at top left,rgba(255,255,255,.55),transparent 35%),
+radial-gradient(circle at bottom right,rgba(255,255,255,.4),transparent 35%);
+z-index:1;
+}
+
+.blob{
+position:absolute;
+border-radius:50%;
+filter:blur(80px);
+opacity:.45;
+animation:float 8s ease-in-out infinite;
+z-index:1;
+}
+
+.blob1{
+width:350px;
+height:350px;
+background:#84d8ff;
+top:-100px;
+left:-100px;
+}
+
+.blob2{
+width:300px;
+height:300px;
+background:#ffffff;
+right:-80px;
+top:140px;
+}
+
+.blob3{
+width:250px;
+height:250px;
+background:#a8ebff;
+bottom:-100px;
+left:40%;
+}
+
+@keyframes float{
+0%,100%{
+transform:translateY(0px);
+}
+50%{
+transform:translateY(-20px);
+}
+}
+
+nav{
+width:100%;
+padding:24px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:relative;
+z-index:5;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:14px;
+font-size:30px;
+font-weight:700;
+color:white;
+}
+
+.logo img{
+width:58px;
+height:58px;
+border-radius:50%;
+box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+
+.nav-links{
+display:flex;
+gap:28px;
+align-items:center;
+}
+
+.nav-links a{
+text-decoration:none;
+color:white;
+font-weight:600;
+transition:.3s;
+}
+
+.nav-links a:hover{
+opacity:.7;
+}
+
+.top-buttons{
+display:flex;
+gap:15px;
+}
+
+.invite-btn{
+padding:13px 26px;
+border:none;
+border-radius:999px;
+background:white;
+color:#009dff;
+font-weight:700;
+font-family:'Fredoka',sans-serif;
+cursor:pointer;
+transition:.3s;
+box-shadow:0 12px 25px rgba(0,0,0,.1);
+}
+
+.invite-btn:hover{
+transform:translateY(-4px);
+}
+
+.discord-btn{
+padding:13px 26px;
+border-radius:999px;
+border:2px solid rgba(255,255,255,.45);
+background:rgba(255,255,255,.14);
+backdrop-filter:blur(10px);
+color:white;
+font-weight:700;
+font-family:'Fredoka',sans-serif;
+cursor:pointer;
+transition:.3s;
+}
+
+.discord-btn:hover{
+transform:translateY(-4px);
+background:rgba(255,255,255,.22);
+}
+
+.hero-content{
+flex:1;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:40px 8% 80px;
+gap:60px;
+position:relative;
+z-index:5;
+}
+
+.left{
+flex:1;
+}
+
+.badge{
+display:inline-block;
+padding:10px 18px;
+background:rgba(255,255,255,.2);
+backdrop-filter:blur(10px);
+border:1px solid rgba(255,255,255,.35);
+border-radius:999px;
+color:white;
+font-size:14px;
+margin-bottom:26px;
+}
+
+.left h1{
+font-size:78px;
+line-height:1.05;
+color:white;
+margin-bottom:22px;
+text-shadow:0 8px 20px rgba(0,0,0,.1);
+}
+
+.left p{
+font-size:20px;
+line-height:1.7;
+color:white;
+max-width:650px;
+margin-bottom:38px;
+}
+
+.buttons{
+display:flex;
+gap:18px;
+flex-wrap:wrap;
+}
+
+.main-btn{
+padding:16px 34px;
+border:none;
+border-radius:999px;
+background:white;
+color:#009dff;
+font-size:17px;
+font-weight:700;
+font-family:'Fredoka',sans-serif;
+cursor:pointer;
+transition:.3s;
+box-shadow:0 12px 30px rgba(0,0,0,.12);
+}
+
+.main-btn:hover{
+transform:translateY(-5px);
+}
+
+.second-btn{
+padding:16px 34px;
+border-radius:999px;
+border:2px solid rgba(255,255,255,.45);
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(12px);
+color:white;
+font-size:17px;
+font-weight:700;
+font-family:'Fredoka',sans-serif;
+cursor:pointer;
+transition:.3s;
+}
+
+.second-btn:hover{
+transform:translateY(-5px);
+background:rgba(255,255,255,.22);
+}
+
+.right{
+flex:1;
+display:flex;
+justify-content:center;
+align-items:center;
+position:relative;
+}
+
+.bot-card{
+width:430px;
+background:rgba(255,255,255,.18);
+backdrop-filter:blur(18px);
+border:1px solid rgba(255,255,255,.4);
+border-radius:40px;
+padding:26px;
+box-shadow:0 20px 50px rgba(0,0,0,.12);
+animation:float 6s ease-in-out infinite;
+}
+
+.banner{
+width:100%;
+height:190px;
+object-fit:cover;
+border-radius:28px;
+margin-bottom:20px;
+}
+
+.avatar{
+width:170px;
+height:170px;
+border-radius:50%;
+border:8px solid white;
+display:block;
+margin:-100px auto 20px;
+box-shadow:0 18px 40px rgba(0,0,0,.15);
+}
+
+.bot-card h2{
+text-align:center;
+font-size:42px;
+color:white;
+margin-bottom:12px;
+}
+
+.bot-card p{
+text-align:center;
+font-size:17px;
+line-height:1.7;
+color:white;
+}
+
+/* STATS */
+
+.stats{
+padding:90px 8%;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:28px;
+background:white;
+}
+
+.stat{
+background:#f3fbff;
+padding:38px;
+border-radius:32px;
+text-align:center;
+transition:.3s;
+box-shadow:0 12px 30px rgba(0,0,0,.05);
+}
+
+.stat:hover{
+transform:translateY(-8px);
+}
+
+.stat h3{
+font-size:46px;
+color:#00a6ff;
+margin-bottom:10px;
+}
+
+/* FEATURES */
+
+.features{
+padding:110px 8%;
+background:#f8fcff;
+}
+
+.section-title{
+text-align:center;
+margin-bottom:70px;
+}
+
+.section-title h2{
+font-size:58px;
+margin-bottom:15px;
+}
+
+.section-title p{
+font-size:18px;
+color:#64829d;
+}
+
+.feature-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:30px;
+}
+
+.feature-card{
+background:white;
+padding:42px;
+border-radius:35px;
+box-shadow:0 15px 35px rgba(0,0,0,.05);
+transition:.3s;
+}
+
+.feature-card:hover{
+transform:translateY(-8px);
+}
+
+.feature-card h3{
+font-size:30px;
+margin-bottom:18px;
+}
+
+.feature-card ul{
+list-style:none;
+}
+
+.feature-card li{
+margin:14px 0;
+font-size:17px;
+color:#56728d;
+}
+
+/* LAUNCHING */
+
+.launching{
+padding:110px 8%;
+background:white;
+}
+
+.launch-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:28px;
+}
+
+.launch-card{
+background:linear-gradient(135deg,#c9efff,#ebf9ff);
+padding:35px;
+border-radius:30px;
+transition:.3s;
+}
+
+.launch-card:hover{
+transform:translateY(-8px);
+}
+
+.launch-card h3{
+font-size:28px;
+margin-bottom:12px;
+}
+
+.launch-card p{
+line-height:1.7;
+color:#5d7892;
+}
+
+/* COMMANDS */
+
+.commands{
+padding:110px 8%;
+text-align:center;
+background:#f8fcff;
+}
+
+.command-box{
+max-width:760px;
+margin:auto;
+background:white;
+padding:45px;
+border-radius:35px;
+box-shadow:0 15px 40px rgba(0,0,0,.05);
+}
+
+.command{
+display:inline-block;
+padding:14px 22px;
+margin:10px;
+border-radius:16px;
+background:#e9f8ff;
+color:#009dff;
+font-weight:700;
+font-size:17px;
+}
+
+/* FOOTER */
+
+.footer{
+padding:90px 8%;
+background:white;
+text-align:center;
+}
+
+.footer h2{
+font-size:52px;
+margin-bottom:16px;
+}
+
+.footer p{
+font-size:18px;
+color:#68839d;
+margin-bottom:35px;
+}
+
+.footer-buttons{
+display:flex;
+justify-content:center;
+gap:18px;
+flex-wrap:wrap;
+margin-bottom:30px;
+}
+
+.footer-bottom{
+color:#7b94ac;
+font-size:15px;
+}
+
+/* MOBILE */
+
+@media(max-width:1000px){
+
+.hero-content{
+flex-direction:column;
+text-align:center;
+padding-top:10px;
+}
+
+.left h1{
+font-size:56px;
+}
+
+.buttons{
+justify-content:center;
+}
+
+.nav-links{
+display:none;
+}
+
+.bot-card{
+width:100%;
+max-width:430px;
+}
+
+.top-buttons{
+display:none;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+<div class="blob blob3"></div>
+
+<nav>
+
+<div class="logo">
+<img src="https://cdn.discordapp.com/avatars/1508711725203980379/bd6db2c9c06482004e6c1a2f6eba925f.webp?size=512">
+Sizzle
+</div>
+
+<div class="nav-links">
+<a href="#">Home</a>
+<a href="#features">Features</a>
+<a href="#commands">Commands</a>
+<a href="#launching">Soon</a>
+</div>
+
+<div class="top-buttons">
+
+<a href="https://discord.com/oauth2/authorize?client_id=1508711725203980379" target="_blank">
+<button class="invite-btn">
+Invite Bot
+</button>
+</a>
+
+<a href="https://discord.gg/gUMPpPYNvF" target="_blank">
+<button class="discord-btn">
+Join Discord
+</button>
+</a>
+
+</div>
+
+</nav>
+
+<div class="hero-content">
+
+<div class="left">
+
+<div class="badge">
+✨ Cute Discord Utility Bot
+</div>
+
+<h1>
+Your Cute Discord Helper 💙
+</h1>
+
+<p>
+Sizzle helps you manage, moderate and make your Discord server fun with adorable vibes and powerful commands.
+</p>
+
+<div class="buttons">
+
+<a href="https://discord.com/oauth2/authorize?client_id=1508711725203980379" target="_blank">
+<button class="main-btn">
+Invite Sizzle
+</button>
+</a>
+
+<a href="https://discord.gg/gUMPpPYNvF" target="_blank">
+<button class="second-btn">
+Join Discord
+</button>
+</a>
+
+</div>
+
+</div>
+
+<div class="right">
+
+<div class="bot-card">
+
+<img class="banner" src="https://cdn.discordapp.com/attachments/1508704521436663818/1508735519956144238/download_4.jpg?ex=6a169ef2&is=6a154d72&hm=29e69c17652b69304d58a6ef3f92654270962355ee657e2c5364543d449daaa7&">
+
+<img class="avatar" src="https://cdn.discordapp.com/avatars/1508711725203980379/bd6db2c9c06482004e6c1a2f6eba925f.webp?size=512">
+
+<h2>Sizzle ✨</h2>
+
+<p>
+Cute. Friendly. Powerful.  
+Your adorable moderation assistant for Discord communities.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="stats">
+
+<div class="stat">
+<h3>120+</h3>
+<p>Servers</p>
+</div>
+
+<div class="stat">
+<h3>5K+</h3>
+<p>Users</p>
+</div>
+
+<div class="stat">
+<h3>20+</h3>
+<p>Commands</p>
+</div>
+
+<div class="stat">
+<h3>99.9%</h3>
+<p>Uptime</p>
+</div>
+
+</section>
+
+<section class="features" id="features">
+
+<div class="section-title">
+<h2>Features 💙</h2>
+<p>
+Everything your Discord server needs.
+</p>
+</div>
+
+<div class="feature-grid">
+
+<div class="feature-card">
+
+<h3>🛡 Moderation</h3>
+
+<ul>
+<li>Kick Members</li>
+<li>Ban Users</li>
+<li>Purge Messages</li>
+<li>Delete Messages</li>
+<li>Mute Members</li>
+</ul>
+
+</div>
+
+<div class="feature-card">
+
+<h3>⚡ Utility</h3>
+
+<ul>
+<li>Member Count</li>
+<li>DM System</li>
+<li>Server Tools</li>
+<li>Fast Slash Commands</li>
+<li>Auto Responses</li>
+</ul>
+
+</div>
+
+<div class="feature-card">
+
+<h3>🎉 Fun</h3>
+
+<ul>
+<li>Auto Meme System</li>
+<li>Fun Reactions</li>
+<li>Cute Responses</li>
+<li>Interactive Commands</li>
+<li>More Soon</li>
+</ul>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="launching" id="launching">
+
+<div class="section-title">
+
+<h2>Launching Soon 🚀</h2>
+
+<p>
+New features coming to Sizzle very soon.
+</p>
+
+</div>
+
+<div class="launch-grid">
+
+<div class="launch-card">
+<h3>🎵 Music System</h3>
+<p>
+Play music with high quality audio and smooth controls.
+</p>
+</div>
+
+<div class="launch-card">
+<h3>🤖 AI Chat</h3>
+<p>
+Cute AI assistant for your Discord community.
+</p>
+</div>
+
+<div class="launch-card">
+<h3>🎫 Ticket System</h3>
+<p>
+Professional support tickets with custom panels.
+</p>
+</div>
+
+<div class="launch-card">
+<h3>📈 Leveling</h3>
+<p>
+XP system, ranks and rewards for active members.
+</p>
+</div>
+
+<div class="launch-card">
+<h3>🛍 Economy</h3>
+<p>
+Coins, shop system and fun economy commands.
+</p>
+</div>
+
+<div class="launch-card">
+<h3>🌐 Dashboard</h3>
+<p>
+Manage your server settings from a cute web dashboard.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="commands" id="commands">
+
+<div class="section-title">
+
+<h2>Popular Commands ✨</h2>
+
+<p>
+Easy and simple slash commands.
+</p>
+
+</div>
+
+<div class="command-box">
+
+<span class="command">/ban</span>
+<span class="command">/kick</span>
+<span class="command">/purge</span>
+<span class="command">/membercount</span>
+<span class="command">/automeme</span>
+<span class="command">/dm</span>
+<span class="command">/delete</span>
+<span class="command">/serverinfo</span>
+
+</div>
+
+</section>
+
+<section class="footer">
+
+<h2>
+Ready To Add Sizzle? 💙
+</h2>
+
+<p>
+Invite Sizzle today and make your server cute, safe and fun.
+</p>
+
+<div class="footer-buttons">
+
+<a href="https://discord.com/oauth2/authorize?client_id=1508711725203980379" target="_blank">
+<button class="main-btn">
+Invite Bot
+</button>
+</a>
+
+<a href="https://discord.gg/gUMPpPYNvF" target="_blank">
+<button class="main-btn">
+Join Discord
+</button>
+</a>
+
+</div>
+
+<div class="footer-bottom">
+Made with 💙 by Sizzle Team
+</div>
+
+</section>
+
+</body>
+</html>
